@@ -1,8 +1,8 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import './App.css';
 import MainLayout from './layouts/MainLayout.jsx';
-import About from './pages/About';
 import Home from './pages/Homepage';
+import Projects from './pages/Projects';
 
 const router = createBrowserRouter([
   {
@@ -11,7 +11,7 @@ const router = createBrowserRouter([
     errorElement: <div>404</div>,
     children: [
       { index: true, element: <Home /> },
-      { path: 'about', element: <About /> },
+      { path: 'projects', element: <Projects /> },
     ],
   },
 ])
