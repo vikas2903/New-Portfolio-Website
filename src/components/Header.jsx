@@ -1,26 +1,150 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import gsap from 'gsap'
-const links = [['Summary', '#about'], ['Tech Stack', '#skills'], ['Experience', '#experience'], ['Education', '#education'], ['Apps', '#apps'], ['Projects', '#projects'], ['Contact', '#contact']]
+
+const links = [
+  ['Summary', '#about'],
+  ['Tech Stack', '#skills'],
+  ['Experience', '#experience'],
+  ['Education', '#education'],
+  ['Apps', '/shopify-apps'],
+  ['Websites', '/themes'],
+  ['Projects', '/projects'],
+]
+
+const icons = {
+  menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  close: <path d="M6 6l12 12M18 6 6 18" />,
+  arrow: <path d="M7 17 17 7M9 7h8v8" />,
+}
+
+function Icon({ name }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      {icons[name]}
+    </svg>
+  )
+}
+
 export default function Header() {
   const [open, setOpen] = useState(false)
-  const navRef = useRef(null)
+  const [activeHash, setActiveHash] = useState('#home')
+  const mobileRef = useRef(null)
   const location = useLocation()
 
+  const routeLink = (link) => {
+    if (link.startsWith('/')) return link
+    return location.pathname === '/' ? link : `/${link}`
+  }
+  const allLinks = [...links, ['Contact', '#contact']]
+
   useEffect(() => {
-    if (!open) return undefined
+    const updateActiveHash = () => {
+      const current = allLinks.reduce((latest, [, hash]) => {
+        if (!hash.startsWith('#')) return latest
+        const section = document.querySelector(hash)
+        if (!section) return latest
+        return window.scrollY >= section.offsetTop - 140 ? hash : latest
+      }, '#home')
+      setActiveHash(current)
+    }
+
+    updateActiveHash()
+    window.addEventListener('scroll', updateActiveHash, { passive: true })
+    return () => window.removeEventListener('scroll', updateActiveHash)
+  }, [location.pathname])
+
+  useEffect(() => {
+    if (!open || !mobileRef.current) return undefined
     const context = gsap.context(() => {
-      gsap.fromTo(navRef.current, { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.28, ease: 'power2.out' })
-      gsap.fromTo(navRef.current.querySelectorAll('a'), { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.24, stagger: 0.05, delay: 0.08, ease: 'power2.out' })
-    }, navRef)
+      gsap.fromTo(
+        mobileRef.current,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.22, ease: 'power2.out' },
+      )
+      gsap.fromTo(
+        mobileRef.current.querySelectorAll('a'),
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.24, stagger: 0.04, delay: 0.07, ease: 'power2.out' },
+      )
+    }, mobileRef)
     return () => context.revert()
   }, [open])
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
-    return () => { document.body.style.overflow = '' }
+    return () => {
+      document.body.style.overflow = ''
+    }
   }, [open])
 
-  const routeLink = (link) => location.pathname === '/' ? link : `/${link}`
-  return <header className="site-header"><a className="brand" href={routeLink('#home')}>VP<span>.</span></a><button className="menu-button" onClick={() => setOpen(!open)} aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="mobile-navigation">{open ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg> : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>}</button><nav id="mobile-navigation" ref={navRef} className={open ? 'open' : ''}>{links.map(([name, link]) => <a href={routeLink(link)} onClick={() => setOpen(false)} key={name}>{name}</a>)}</nav></header>
+  useEffect(() => {
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [])
+
+  return (
+    <header className="site-header">
+      <a className="brand" href={routeLink('#home')} onClick={() => setOpen(false)}>
+        <span className="brand-mark">VP</span>
+        <span className="brand-copy">
+          <strong>Vikas Prasad</strong>
+          <small>Shopify Developer</small>
+        </span>
+      </a>
+
+      <div className="desktop-nav" aria-label="Primary navigation">
+        {links.map(([name, link]) => (
+          <a
+            className={activeHash === link || location.pathname === link ? 'active' : ''}
+            href={routeLink(link)}
+            key={name}
+          >
+            {name}
+          </a>
+        ))}
+      </div>
+
+      <a className="header-cta" href={routeLink('#contact')}>
+        Contact
+        <Icon name="arrow" />
+      </a>
+
+      <button
+        className={`menu-button ${open ? 'open' : ''}`}
+        type="button"
+        onClick={() => setOpen((current) => !current)}
+        aria-label={open ? 'Close navigation' : 'Open navigation'}
+        aria-expanded={open}
+        aria-controls="mobile-navigation"
+      >
+        <Icon name={open ? 'close' : 'menu'} />
+      </button>
+
+      <div
+        id="mobile-navigation"
+        className={`mobile-panel ${open ? 'open' : ''}`}
+        ref={mobileRef}
+        aria-hidden={!open}
+      >
+        <div className="mobile-panel-inner">
+          <p className="mobile-panel-label">Navigation</p>
+          {allLinks.map(([name, link]) => (
+            <a
+              className={activeHash === link || location.pathname === link ? 'active' : ''}
+              href={routeLink(link)}
+              onClick={() => setOpen(false)}
+              key={name}
+            >
+              <span>{name}</span>
+              <Icon name="arrow" />
+            </a>
+          ))}
+        </div>
+      </div>
+    </header>
+  )
 }
