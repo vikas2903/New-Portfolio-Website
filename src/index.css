@@ -337,6 +337,8 @@ a.footer-fact-value:hover{
   .education-list{display:grid!important;grid-template-columns:1fr!important;gap:14px!important}.education-card{display:flex!important;min-height:0!important;padding:23px!important}.education-card h3{font-size:1.18rem!important}.education-card>p:not(.card-label){font-size:.88rem!important}.education-date{margin-top:20px!important}
 }
 
+section[id]{scroll-margin-top:96px}
+
 /* Keep the decorative monogram inside the hero and behind its mobile content. */
 @media(max-width:760px){
   .hero{isolation:isolate;overflow:hidden;padding-right:20px}

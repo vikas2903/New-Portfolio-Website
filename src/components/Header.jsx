@@ -37,6 +37,22 @@ export default function Header() {
     if (link.startsWith('/')) return link
     return location.pathname === '/' ? link : `/${link}`
   }
+
+  const scrollToSection = (link) => {
+    if (!link.startsWith('#')) return
+    window.requestAnimationFrame(() => {
+      document.getElementById(link.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+  }
+
+  useEffect(() => {
+    if (!location.hash) return undefined
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [location.hash, location.pathname])
+
   useEffect(() => {
     const updateActiveHash = () => {
       const current = allLinks.reduce((latest, [, hash]) => {
@@ -51,7 +67,7 @@ export default function Header() {
     updateActiveHash()
     window.addEventListener('scroll', updateActiveHash, { passive: true })
     return () => window.removeEventListener('scroll', updateActiveHash)
-  }, [location.pathname])
+  }, [location.hash, location.pathname])
 
   useEffect(() => {
     if (!open || !mobileRef.current) return undefined
@@ -87,7 +103,7 @@ export default function Header() {
 
   return (
     <header className="site-header">
-      <Link className="brand" to={routeLink('#home')} onClick={() => setOpen(false)}>
+      <Link className="brand" to={routeLink('#home')} onClick={() => { setOpen(false); scrollToSection('#home') }}>
         <span className="brand-mark">VP</span>
         <span className="brand-copy">
           <strong>Vikas Prasad</strong>
@@ -100,6 +116,7 @@ export default function Header() {
           <Link
             className={activeHash === link || location.pathname === link ? 'active' : ''}
             to={routeLink(link)}
+            onClick={() => scrollToSection(link)}
             key={name}
           >
             {name}
@@ -107,7 +124,7 @@ export default function Header() {
         ))}
       </div>
 
-      <Link className="header-cta" to={routeLink('#contact')}>
+      <Link className="header-cta" to={routeLink('#contact')} onClick={() => scrollToSection('#contact')}>
         Contact
         <Icon name="arrow" />
       </Link>
@@ -135,7 +152,7 @@ export default function Header() {
             <Link
               className={activeHash === link || location.pathname === link ? 'active' : ''}
               to={routeLink(link)}
-              onClick={() => setOpen(false)}
+              onClick={() => { setOpen(false); scrollToSection(link) }}
               key={name}
             >
               <span>{name}</span>
