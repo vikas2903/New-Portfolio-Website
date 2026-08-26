@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import gsap from 'gsap'
 
 const links = [
@@ -11,6 +11,7 @@ const links = [
   ['Websites', '/themes'],
   ['Projects', '/projects'],
 ]
+const allLinks = [...links, ['Contact', '#contact']]
 
 const icons = {
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
@@ -36,8 +37,6 @@ export default function Header() {
     if (link.startsWith('/')) return link
     return location.pathname === '/' ? link : `/${link}`
   }
-  const allLinks = [...links, ['Contact', '#contact']]
-
   useEffect(() => {
     const updateActiveHash = () => {
       const current = allLinks.reduce((latest, [, hash]) => {
@@ -88,30 +87,30 @@ export default function Header() {
 
   return (
     <header className="site-header">
-      <a className="brand" href={routeLink('#home')} onClick={() => setOpen(false)}>
+      <Link className="brand" to={routeLink('#home')} onClick={() => setOpen(false)}>
         <span className="brand-mark">VP</span>
         <span className="brand-copy">
           <strong>Vikas Prasad</strong>
           <small>Shopify Developer</small>
         </span>
-      </a>
+      </Link>
 
       <div className="desktop-nav" aria-label="Primary navigation">
         {links.map(([name, link]) => (
-          <a
+          <Link
             className={activeHash === link || location.pathname === link ? 'active' : ''}
-            href={routeLink(link)}
+            to={routeLink(link)}
             key={name}
           >
             {name}
-          </a>
+          </Link>
         ))}
       </div>
 
-      <a className="header-cta" href={routeLink('#contact')}>
+      <Link className="header-cta" to={routeLink('#contact')}>
         Contact
         <Icon name="arrow" />
-      </a>
+      </Link>
 
       <button
         className={`menu-button ${open ? 'open' : ''}`}
@@ -133,15 +132,15 @@ export default function Header() {
         <div className="mobile-panel-inner">
           <p className="mobile-panel-label">Navigation</p>
           {allLinks.map(([name, link]) => (
-            <a
+            <Link
               className={activeHash === link || location.pathname === link ? 'active' : ''}
-              href={routeLink(link)}
+              to={routeLink(link)}
               onClick={() => setOpen(false)}
               key={name}
             >
               <span>{name}</span>
               <Icon name="arrow" />
-            </a>
+            </Link>
           ))}
         </div>
       </div>
