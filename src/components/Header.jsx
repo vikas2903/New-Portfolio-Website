@@ -8,7 +8,6 @@ const links = [
   ['Experience', '#experience'],
   ['Education', '#education'],
   ['Apps', '/shopify-apps'],
-  ['Websites', '/themes'],
   ['Projects', '/projects'],
 ]
 const allLinks = [...links, ['Contact', '#contact']]

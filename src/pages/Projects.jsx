@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
-import { apps, cmsWork, customWork } from '../data/portfolioData'
+import { apps, cmsWork, customWork, themeWebsites } from '../data/portfolioData'
 
 export default function Projects() {
   const pageRef = useRef(null)
@@ -28,13 +28,13 @@ export default function Projects() {
         <p className="eyebrow">Projects and custom work</p>
         <h1>Project list.</h1>
         <p>
-          Compact view of my Shopify apps, custom work, and CMS experience.
-          Website URLs are listed separately as clickable store links.
+          Compact view of my Shopify apps, custom work, website work by company,
+          and CMS experience.
         </p>
         <div className="project-page-actions">
-          <Link className="button button-dark" to="/themes">
-            View theme work
-          </Link>
+          <a className="button button-dark" href="#website-work">
+            Website work
+          </a>
           <a className="text-action" href="#custom-work">
             Custom work
           </a>
@@ -78,6 +78,48 @@ export default function Projects() {
               <a className="text-action" href={item.link} target="_blank" rel="noreferrer">
                 Visit store
               </a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="website-work" className="all-projects-section theme-list-section">
+        <p className="eyebrow">Website work</p>
+        <h2>Stores I worked on, grouped by company.</h2>
+        <div className="compact-list website-url-list">
+          {themeWebsites.map((item, index) => (
+            <article className="project-entry website-group" key={item.title}>
+              <div className="company-work-head">
+                <span className="compact-number">0{index + 1}</span>
+                <div>
+                  <p className="card-label">{item.category}</p>
+                  <h3>{item.title}</h3>
+                  <strong className="company-role">{item.role}</strong>
+                  <p>{item.text}</p>
+                </div>
+                <div className="company-work-meta">
+                  <span>{item.cms}</span>
+                  <strong>{item.links.length} sites</strong>
+                </div>
+              </div>
+              {item.workDone?.length > 0 && (
+                <ul className="company-work-list">
+                  {item.workDone.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              )}
+              <div className="website-links">
+                {item.links.map((link) => (
+                  <a href={link.url} target="_blank" rel="noreferrer" key={link.url}>
+                    <span>
+                      {link.label}
+                      {link.cms && <b>{link.cms}</b>}
+                    </span>
+                    <small>{link.url.replace(/^https?:\/\//, '')}</small>
+                  </a>
+                ))}
+              </div>
             </article>
           ))}
         </div>
