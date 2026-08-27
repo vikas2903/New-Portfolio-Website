@@ -25,15 +25,16 @@ export default function Projects() {
         <Link className="back-link" to="/">
           Back to portfolio
         </Link>
-        <p className="eyebrow">Projects and custom work</p>
-        <h1>Project list.</h1>
+        <p className="eyebrow">Shopify portfolio</p>
+        <h1>Apps, storefronts, and growth features I built.</h1>
         <p>
-          Compact view of my Shopify apps, custom work, website work by company,
-          and CMS experience.
+          A selection of the eCommerce work I build and improve: Shopify apps,
+          Shopify Functions, custom cart and bundle experiences, and ongoing
+          storefront updates for live stores.
         </p>
         <div className="project-page-actions">
-          <a className="button button-dark" href="#website-work">
-            Website work
+          <a className="button button-dark" href="#shopify-products">
+            Shopify products
           </a>
           <a className="text-action" href="#custom-work">
             Custom work
@@ -41,9 +42,9 @@ export default function Projects() {
         </div>
       </section>
 
-      <section className="all-projects-section">
-        <p className="eyebrow">Shopify apps</p>
-        <h2>Two apps with short descriptions.</h2>
+      <section id="shopify-products" className="all-projects-section">
+        <p className="eyebrow">Shopify products</p>
+        <h2>Apps I built to improve carts, bundles, and discounts.</h2>
         <div className="compact-list">
           {apps.map((app, index) => (
             <article className="project-entry compact-project-row" key={app.title}>
@@ -64,7 +65,7 @@ export default function Projects() {
 
       <section id="custom-work" className="all-projects-section project-demos">
         <p className="eyebrow">Custom Shopify work</p>
-        <h2>Custom work I shared and built for stores.</h2>
+        <h2>Storefront features and offer flows built for live stores.</h2>
         <div className="compact-list">
           {customWork.map((item, index) => (
             <article className="project-entry compact-project-row" key={item.title}>
@@ -84,8 +85,8 @@ export default function Projects() {
       </section>
 
       <section id="website-work" className="all-projects-section theme-list-section">
-        <p className="eyebrow">Website work</p>
-        <h2>Stores I worked on, grouped by company.</h2>
+        <p className="eyebrow">Storefront improvements</p>
+        <h2>Ongoing Shopify and eCommerce work, grouped by company.</h2>
         <div className="compact-list website-url-list">
           {themeWebsites.map((item, index) => (
             <article className="project-entry website-group" key={item.title}>
@@ -126,8 +127,8 @@ export default function Projects() {
       </section>
 
       <section className="all-projects-section">
-        <p className="eyebrow">CMS experience</p>
-        <h2>Other CMS platforms.</h2>
+        <p className="eyebrow">Additional platform experience</p>
+        <h2>Storefront work beyond Shopify.</h2>
         <div className="cms-list">
           {cmsWork.map((item) => (
             <article className="project-entry cms-card" key={item.title}>

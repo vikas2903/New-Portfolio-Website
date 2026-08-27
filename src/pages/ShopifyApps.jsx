@@ -25,12 +25,12 @@ export default function ShopifyApps() {
         <Link className="back-link" to="/">
           Back to portfolio
         </Link>
-        <p className="eyebrow">Shopify apps</p>
-        <h1>Apps I built.</h1>
+        <p className="eyebrow">Shopify products</p>
+        <h1>Shopify apps I built for carts, bundles, and discounts.</h1>
         <p>
-          Detailed feature and contribution list for the Shopify apps I worked
-          on, including cart upsells, progress bars, bundles, discounts, and
-          Shopify Functions.
+          Product work spanning cart upsells, progress bars, bundles, discounts,
+          and Shopify Functions. Each project shows the features I delivered,
+          my contribution, technology stack, and current release status.
         </p>
       </section>
 
