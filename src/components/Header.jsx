@@ -8,6 +8,7 @@ const links = [
   ['Experience', '#experience'],
   ['Education', '#education'],
   ['Apps', '/shopify-apps'],
+  ['Discount Bundle App', '/discount-bundle-app.html', 'Apps'],
   ['Projects', '/projects'],
 ]
 const allLinks = [...links, ['Contact', '#contact']]
@@ -111,15 +112,22 @@ export default function Header() {
       </Link>
 
       <div className="desktop-nav" aria-label="Primary navigation">
-        {links.map(([name, link]) => (
-          <Link
-            className={activeHash === link || location.pathname === link ? 'active' : ''}
-            to={routeLink(link)}
-            onClick={() => scrollToSection(link)}
-            key={name}
-          >
-            {name}
-          </Link>
+        {links.map(([name, link, badge]) => (
+          link.endsWith('.html') ? (
+            <a className={location.pathname === link ? 'active nav-app-link' : 'nav-app-link'} href={link} key={name}>
+              {badge && <small>{badge}</small>}
+              {name}
+            </a>
+          ) : (
+            <Link
+              className={activeHash === link || location.pathname === link ? 'active' : ''}
+              to={routeLink(link)}
+              onClick={() => scrollToSection(link)}
+              key={name}
+            >
+              {name}
+            </Link>
+          )
         ))}
       </div>
 
@@ -147,16 +155,23 @@ export default function Header() {
       >
         <div className="mobile-panel-inner">
           <p className="mobile-panel-label">Navigation</p>
-          {allLinks.map(([name, link]) => (
-            <Link
-              className={activeHash === link || location.pathname === link ? 'active' : ''}
-              to={routeLink(link)}
-              onClick={() => { setOpen(false); scrollToSection(link) }}
-              key={name}
-            >
-              <span>{name}</span>
-              <Icon name="arrow" />
-            </Link>
+          {allLinks.map(([name, link, badge]) => (
+            link.endsWith('.html') ? (
+              <a className={location.pathname === link ? 'active nav-app-link' : 'nav-app-link'} href={link} onClick={() => setOpen(false)} key={name}>
+                <span>{name}{badge && <small>{badge}</small>}</span>
+                <Icon name="arrow" />
+              </a>
+            ) : (
+              <Link
+                className={activeHash === link || location.pathname === link ? 'active' : ''}
+                to={routeLink(link)}
+                onClick={() => { setOpen(false); scrollToSection(link) }}
+                key={name}
+              >
+                <span>{name}</span>
+                <Icon name="arrow" />
+              </Link>
+            )
           ))}
         </div>
       </div>

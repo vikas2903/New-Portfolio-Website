@@ -46,9 +46,9 @@ export const apps = [
       'Implemented app authentication, billing, session management, and Shopify compliance webhooks',
     ],
     stack: 'React, React Router, Node.js, JavaScript, Shopify App Bridge, Polaris, GraphQL, Shopify Functions, Theme App Extensions, Liquid, Prisma, SQLite, Vite',
-    link: 'https://discount-bunde-app-production.up.railway.app',
-    linkLabel: 'App Website',
-    status: 'Submitted to the Shopify App Store and currently under review',
+    link: '/discount-bundle-app.html',
+    linkLabel: 'View app page',
+    status: 'Available on the Shopify App Store',
   },
 ]
 
@@ -171,6 +171,10 @@ export const themeWebsites = [
     links: [
       { label: 'Warrior World', url: 'https://warriorworld.in/' },
       { label: 'Prisachi', url: 'https://www.prisachi.com/' },
+      { label: 'House of Suniyara', url: 'https://www.houseofsuniyara.com/' },
+      { label: 'Elinor Jewels', url: 'https://elinorjewels.com/' },
+      { label: 'The Hamptons', url: 'https://thehamptons.in/' },
+      { label: 'RichRover', url: 'https://richrover.com/' },
       { label: 'Lili Origin', url: 'https://www.liliorigin.com/' },
       { label: 'Fabric Forever', url: 'https://fabricforever.in/' },
       { label: 'Your Sneaker Store', url: 'https://yoursneakerstore.in/' },
@@ -182,7 +186,7 @@ export const themeWebsites = [
       { label: 'Beauty Matters', url: 'https://beautymatters.in/' },
       { label: 'Rain and Rainbow', url: 'https://rainandrainbow.com/' },
       { label: 'Style Jaipur', url: 'https://stylejaipur.com/' },
-      { label: 'Maharani Saree Shop', url: 'https://maharanisareeshop.com/' },
+      { label: 'Maharani Saree', url: 'https://maharanisareeshop.com/' },
       { label: 'Charmacy World', url: 'https://charmacyworld.com/' },
     ],
   },
